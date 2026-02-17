@@ -3,85 +3,31 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-end;
   justify-content: flex-end;
 }
 
 .mascot {
-  width: 200px;
-  height: 280px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 100px 100px 80px 80px;
   position: relative;
   cursor: grab;
-  transition: transform 0.2s;
-}
-
-.mascot:hover {
-  transform: scale(1.02);
 }
 
 .mascot:active {
   cursor: grabbing;
 }
 
-/* Eyes */
-.mascot::before,
-.mascot::after {
-  content: "";
-  position: absolute;
-  width: 30px;
-  height: 40px;
-  background: white;
-  border-radius: 50%;
-  top: 80px;
-}
-
-.mascot::before {
-  left: 50px;
-}
-
-.mascot::after {
-  right: 50px;
-}
-
-/* Pupils */
-.eye-left,
-.eye-right {
-  position: absolute;
-  width: 14px;
-  height: 18px;
-  background: #333;
-  border-radius: 50%;
-  top: 90px;
-}
-
-.eye-left {
-  left: 60px;
-}
-
-.eye-right {
-  right: 60px;
-}
-
-/* Mouth */
-.mouth {
-  position: absolute;
-  width: 40px;
-  height: 20px;
-  border-bottom: 4px solid #333;
-  border-radius: 0 0 40px 40px;
-  bottom: 100px;
-  left: 50%;
-  transform: translateX(-50%);
+.mascot-image {
+  height: 400px;
+  width: auto;
+  user-select: none;
+  pointer-events: none;
 }
 
 /* Balloon */
 .balloon {
   position: absolute;
-  top: -80px;
-  left: 50%;
-  transform: translateX(-50%);
+  top: 0;
+  right: calc(100% + 10px);
   background: white;
   padding: 12px 16px;
   border-radius: 12px;
@@ -91,24 +37,51 @@
   white-space: nowrap;
   min-width: 100px;
   text-align: center;
+  z-index: 10;
 }
 
 .balloon::after {
   content: "";
   position: absolute;
-  bottom: -8px;
+  right: -8px;
+  top: 20px;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 8px solid white;
+}
+
+/* Listening indicator */
+.listening-indicator {
+  position: absolute;
+  bottom: -30px;
   left: 50%;
   transform: translateX(-50%);
-  border-left: 8px solid transparent;
-  border-right: 8px solid transparent;
-  border-top: 8px solid white;
+  background: #ff6b6b;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  animation: pulse 1s infinite;
 }
 
-/* Drag region for window movement */
-[data-tauri-drag-region] {
-  cursor: grab;
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
 }
 
-[data-tauri-drag-region]:active {
-  cursor: grabbing;
+/* STT unavailable indicator */
+.stt-unavailable {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffa500;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
 }

@@ -1,73 +1,93 @@
-# React + TypeScript + Vite
+# Akagaku
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+伺か（Ukagaka）にインスパイアされたデスクトップマスコットアプリケーション。
 
-Currently, two official plugins are available:
+## 技術スタック
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Tauri 2** - Rust製デスクトップアプリフレームワーク
+- **React 19** - フロントエンド
+- **TypeScript** - 型安全なJavaScript
+- **Vite 7** - ビルドツール
+- **VOICEVOX** - 音声合成エンジン
+- **Vosk** - オフライン音声認識
+- **OpenAI API** - 会話生成
 
-## React Compiler
+## 機能
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- 透明ウィンドウでキャラクターがデスクトップに常駐
+- ドラッグでウィンドウ移動
+- クリックで吹き出し表示（AI生成メッセージ）
+- 常に最背面に表示（他ウィンドウより背面、デスクトップより前面）
+- 音声合成による読み上げ（VOICEVOX / 春日部つむぎ）
+- 音声認識によるウェイクワード検出（「つむぎ」）
+- マルチモニター対応（プライマリディスプレイ右下に配置）
+- Dock非表示（アクセサリーアプリとして動作）
+- 多重起動防止（既に起動中なら既存ウィンドウをフォーカス）
+- 音声の多重再生防止
 
-## Expanding the ESLint configuration
+## セットアップ
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 必要なもの
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1. **Node.js** (v18以上)
+2. **Rust** (rustup経由でインストール)
+3. **VOICEVOX** - [公式サイト](https://voicevox.hiroshiba.jp/)からインストール
+4. **OpenAI API Key** - 環境変数 `OPENAI_API_KEY` に設定
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 環境変数
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+プロジェクトルートに `.env` ファイルを作成：
+
+```env
+OPENAI_API_KEY=sk-your-api-key-here
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### インストール
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+# 依存関係インストール
+npm install
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# 開発サーバー起動
+npm run tauri:dev
+
+# プロダクションビルド
+npm run tauri:build
 ```
+
+## 使い方
+
+1. VOICEVOX を起動（アプリ起動時に自動起動も試みます）
+2. アプリを起動
+3. キャラクターをクリックすると話しかけてくれます
+4. 「つむぎ」と呼びかけると音声で会話できます
+
+## プロジェクト構成
+
+```text
+akagaku/
+├── src/                      # React フロントエンド
+│   ├── App.tsx               # マスコットコンポーネント
+│   ├── App.css               # マスコットスタイル
+│   ├── assets/               # キャラクター画像
+│   └── index.css             # グローバルスタイル
+├── src-tauri/                # Tauri (Rust) バックエンド
+│   ├── src/lib.rs            # Rustコマンド実装
+│   ├── capabilities/         # Tauri 権限設定
+│   ├── resources/vosk/       # Voskモデル・ライブラリ
+│   ├── icons/                # アプリアイコン
+│   └── tauri.conf.json       # Tauri 設定
+└── package.json
+```
+
+## キャラクター
+
+**春日部つむぎ** - VOICEVOX キャラクター（Speaker ID: 8）
+
+- 18歳のハイパー埼玉ギャル
+- 一人称は「あーし」
+- 明るく元気で人懐っこい
+
+## ライセンス
+
+MIT
